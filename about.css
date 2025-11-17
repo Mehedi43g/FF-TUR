@@ -1,0 +1,190 @@
+/* style.css - Red eSports Point System */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url('https://wallpapers.com/images/hd/asus-rog-4k-gaming-logo-in-red-diamonds-pxeaf9lva4b8dx8m.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    color: #ffecd1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+.container {
+    width: 950px;
+    max-width: 95%;
+    margin: 40px auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Live Info Bar */
+.info-bar {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+    z-index: 10;
+}
+
+.country {
+    background: #006400;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 100, 0, 0.6);
+}
+
+.live-time {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px 15px;
+    border-radius: 20px;
+    border: 1px solid #ff3333;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Header */
+.header { text-align: center; margin-bottom: 30px; position: relative; }
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.3);
+    letter-spacing: 3px;
+}
+.subtitle { font-size: 28px; font-weight: 700; color: #ffcc00; margin-top: -10px; }
+.red-esports { color: #ff3333; font-weight: 900; text-shadow: 0 0 15px rgba(255, 51, 51, 0.6); }
+
+/* Logo */
+.logo {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+}
+.logo-shape {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, #ff0000, #990000);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+}
+.logo-text { font-family: 'Orbitron', sans-serif; font-size: 20px; color: #fff; text-shadow: 0 0 10px rgba(255, 0, 0, 0.6); }
+.logo-sub { font-size: 12px; color: #ffcc00; }
+
+/* Content */
+.content { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; }
+
+/* Rank Table */
+.rank-table {
+    flex: 1; min-width: 300px;
+    background: rgba(20, 0, 0, 0.7);
+    border-radius: 15px; overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    transform: perspective(1000px) rotateY(-8deg);
+    border: 2px solid #ff3333;
+}
+.table-header {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    color: #000; font-weight: 900; font-size: 18px;
+    text-transform: uppercase; display: flex; padding: 12px 20px;
+    letter-spacing: 1px; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+.rank-col { flex: 1.2; }
+.point-col { flex: 1; text-align: right; }
+.table-body { padding: 10px 0; }
+.row {
+    display: flex; padding: 8px 20px;
+    background: linear-gradient(90deg, #990000, #660000);
+    margin: 3px 10px; border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transform: translateZ(10px); border-left: 4px solid #ff3333;
+    transition: all 0.3s ease;
+}
+.row:hover {
+    background: linear-gradient(90deg, #cc0000, #990000);
+    transform: translateZ(20px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+}
+.row.zero { opacity: 0.7; border-left: 4px solid #666; }
+.rank-num { flex: 1.2; font-weight: 900; font-size: 20px; color: #ffcc00; text-shadow: 0 0 10px rgba(255, 204, 0, 0.6); }
+.point { flex: 1; text-align: right; font-weight: 900; font-size: 22px; color: #ffffff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+
+/* Kill Banner */
+.kill-banner {
+    background: linear-gradient(90deg, #cc0000, #ff3333);
+    color: #fff;
+    font-size: 36px;
+    font-weight: 900;
+    text-align: center;
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+
+    width: fit-content;          /* div just content moto hobe */
+    margin-left: auto;           /* RIGHT SIDE e niye jay */
+    transform: translateX(-20px) perspective(800px) rotateX(5deg); 
+    /* right e thakbe, ar 20px vitor dhukbe */
+
+    border: 3px solid #ffcc00;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Tiebreaker */
+.tiebreaker-box {
+    background: rgba(0, 20, 60, 0.85); border: 2px solid #3366cc;
+    border-radius: 15px; padding: 20px; min-width: 280px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    transform: perspective(1000px) rotateY(8deg);
+}
+.tie-header {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    color: #000; font-weight: 900; font-size: 16px;
+    text-align: center; padding: 8px; border-radius: 8px;
+    margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+}
+.tie-list { list-style: none; font-size: 18px; font-weight: 700; color: #ffffff; }
+.tie-list li { margin: 12px 0; display: flex; align-items: center; gap: 10px; }
+.num { color: #ffcc00; min-width: 40px; }
+.final { color: #ffcc00; font-size: 14px; font-style: italic; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content { flex-direction: column; align-items: center; }
+    .rank-table, .tiebreaker-box { transform: none; width: 100%; }
+    .title { font-size: 48px; }
+    .subtitle { font-size: 22px; }
+    .kill-banner { font-size: 28px; padding: 12px; }
+    .logo { position: static; margin: 20px auto; justify-content: center; }
+    .info-bar { top: -30px; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+    .title { font-size: 38px; }
+    .kill-banner { font-size: 24px; }
+    .tie-list { font-size: 16px; }
+}

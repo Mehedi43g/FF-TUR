@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Point System - NFC eSports</title>
+    <link rel="stylesheet" href="about.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Live Info Bar -->
+        <div class="info-bar">
+            <span class="country">BD</span>
+            <span class="live-time" id="liveTime"></span>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">POINT SYSTEM</h1>
+            <p class="subtitle">Of <span class="NFC-esports">NFC eSports</span></p>
+            <div class="logo">
+                <div class="logo-shape"></div>
+                <span class="logo-text">NFC</span>
+                <span class="logo-sub">e-SPORTS</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+
+            <!-- Rank Table -->
+            <div class="rank-table">
+                <div class="table-header">
+                    <span class="rank-col">RANK</span>
+                    <span class="point-col">POINT</span>
+                </div>
+                <div class="table-body">
+                    <div class="row"><span class="rank-num">#01</span><span class="point">+12</span></div>
+                    <div class="row"><span class="rank-num">#02</span><span class="point">+9</span></div>
+                    <div class="row"><span class="rank-num">#03</span><span class="point">+8</span></div>
+                    <div class="row"><span class="rank-num">#04</span><span class="point">+7</span></div>
+                    <div class="row"><span class="rank-num">#05</span><span class="point">+6</span></div>
+                    <div class="row"><span class="rank-num">#06</span><span class="point">+5</span></div>
+                    <div class="row"><span class="rank-num">#07</span><span class="point">+4</span></div>
+                    <div class="row"><span class="rank-num">#08</span><span class="point">+3</span></div>
+                    <div class="row"><span class="rank-num">#09</span><span class="point">+2</span></div>
+                    <div class="row"><span class="rank-num">#10</span><span class="point">+1</span></div>
+                    <div class="row zero"><span class="rank-num">#11</span><span class="point">0</span></div>
+                    <div class="row zero"><span class="rank-num">#12</span><span class="point">0</span></div>
+                </div>
+            </div>
+
+            <!-- Kill Point Banner -->
+            <div class="kill-banner">
+                <span>1 KILL</span> = <span class="gold">1 POINT</span>
+                 <div class="tiebreaker-box">
+                <div class="tie-header">TIE BREAKERS RULES</div>
+                <ul class="tie-list">
+                    <li><span class="num">#1 -</span> NUMBER OF BOOYAH</li>
+                    <li><span class="num">#2 -</span> TOTAL ELIMINATION</li>
+                    <li><span class="num">#3 -</span> SURVIVAL RANKING <span class="final">(FINAL MATCH)</span></li>
+                </ul>
+            </div>
+            </div>
+
+            <!-- Tiebreaker Rules -->
+            <!-- <div class="tiebreaker-box">
+                <div class="tie-header">TIE BREAKERS RULES</div>
+                <ul class="tie-list">
+                    <li><span class="num">#1 -</span> NUMBER OF BOOYAH</li>
+                    <li><span class="num">#2 -</span> TOTAL ELIMINATION</li>
+                    <li><span class="num">#3 -</span> SURVIVAL RANKING <span class="final">(FINAL MATCH)</span></li>
+                </ul>
+            </div> -->
+
+        </div>
+    </div>
+
+    <!-- Live Clock Script -->
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Dhaka',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const timeString = now.toLocaleTimeString('en-US', options);
+            const dateString = now.toLocaleDateString('en-GB', { 
+                day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Dhaka' 
+            });
+            document.getElementById('liveTime').textContent = `${dateString} | ${timeString}`;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
